@@ -83,6 +83,23 @@ return {
               },
             },
           },
+          handlers = {
+            ["textDocument/publishDiagnostics"] = function(err, result, ctx, config)
+              if result and result.diagnostics then
+                for _, diag in ipairs(result.diagnostics) do
+                  if diag.code == "unused-function" and diag.tags then
+                    diag.tags = vim.tbl_filter(
+                      function(tag)
+                        return tag ~= vim.lsp.protocol.DiagnosticTag.Unnecessary
+                      end,
+                      diag.tags
+                    )
+                  end
+                end
+              end
+              vim.lsp.handlers["textDocument/publishDiagnostics"](err, result, ctx, config)
+            end,
+          },
         },
         ts_query_ls = {
           settings = {

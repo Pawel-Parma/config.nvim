@@ -13,8 +13,14 @@ return {
     custom_highlights = function(colors)
       return {
         LineNr = { fg = colors.overlay0 },
-        MyHeaderHighlight = { fg = colors.blue, bg = "none" }, -- alpha-nvim
-        CompileModeCommandOutput = { fg = colors.pink }, -- compile-mode.nvim
+        -- alpha-nvim
+        MyHeaderHighlight = { fg = colors.blue, bg = "none" },
+        -- compile-mode.nvim
+        -- TODO:
+        CompileModeCommandOutput = { fg = colors.pink },
+        CompileModeError = { fg = colors.pink },
+        CompileModeMessageRow = { fg = colors.yellow },
+        CompileModeMessageCol = { fg = colors.yellow },
       }
     end,
   },
